@@ -38,22 +38,10 @@ function RegisterPage() {
     agreedToTerms: false,
   })
   const [fieldErrors, setFieldErrors] = useState({})
-  const [googleNotice, setGoogleNotice] = useState('')
-
-  const handleGoogleCredential = useCallback(
-    async (credential) => {
-      setGoogleNotice('')
-      const resultAction = await dispatch(googleLoginUser(credential))
-      if (googleLoginUser.fulfilled.match(resultAction)) {
-        navigate('/student/dashboard', { replace: true })
-      }
-    },
-    [dispatch, navigate],
-  )
 
   useEffect(() => {
     if (token && user) {
-      navigate(user.role === 'admin' ? '/admin/dashboard' : '/student/dashboard', {
+      navigate(user.onboardingCompleted ? '/student/dashboard' : '/student/onboarding', {
         replace: true,
       })
     }
