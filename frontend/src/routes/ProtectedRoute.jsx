@@ -7,7 +7,7 @@ import { fetchCurrentUser } from '../redux/authSlice'
  * Guards authenticated routes by verifying both Redux token state and backend session validity.
  * Directs first-time students with incomplete onboarding to /student/onboarding.
  */
-function ProtectedRoute({ allowedRoles }) {
+function ProtectedRoute() {
   const dispatch = useDispatch()
   const location = useLocation()
   const { token, user } = useSelector((state) => state.auth)
