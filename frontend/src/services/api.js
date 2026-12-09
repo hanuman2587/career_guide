@@ -5,7 +5,7 @@ import axios from 'axios'
  * Automatically attaches the stored JWT Bearer token on authenticated requests.
  */
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://career-guide-7bp1.onrender.com/api',
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
