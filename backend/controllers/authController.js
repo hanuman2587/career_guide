@@ -82,7 +82,7 @@ export async function login(req, res, next) {
     const user = await User.findOne({ email: normalizedEmail }).select('+password')
 
     if (!user) {
-      return res.status(401).json({ message: 'Invalid email or password.' })
+      return res.status(404).json({ message: 'Account not found. Please register first.' })
     }
 
     if (!user.isActive) {

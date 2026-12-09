@@ -1,13 +1,12 @@
 import { AlertCircle, Lock, Mail, User } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { RegisterIllustration } from '../../components/common/AuthIllustrations'
 import Button from '../../components/common/Button'
-import GoogleSignInButton from '../../components/common/GoogleSignInButton'
 import InputField from '../../components/forms/InputField'
 import AuthLayout from '../../components/layout/AuthLayout'
-import { clearAuthError, googleLoginUser, registerUser } from '../../redux/authSlice'
+import { clearAuthError, registerUser } from '../../redux/authSlice'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -246,18 +245,6 @@ function RegisterPage() {
           {loading ? 'Creating Account...' : 'Register'}
         </Button>
       </form>
-
-      <div className="my-5 flex items-center gap-3">
-        <span className="h-px flex-1 bg-slate-200" />
-        <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">OR</span>
-        <span className="h-px flex-1 bg-slate-200" />
-      </div>
-
-      <GoogleSignInButton
-        onCredential={handleGoogleCredential}
-        onError={(msg) => setGoogleNotice(msg)}
-        disabled={loading}
-      />
 
       <p className="mt-5 text-center text-sm text-slate-600">
         Already have an account?{' '}

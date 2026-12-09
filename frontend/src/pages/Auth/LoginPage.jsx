@@ -1,13 +1,12 @@
 import { AlertCircle, Lock, Mail } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { LoginIllustration } from '../../components/common/AuthIllustrations'
 import Button from '../../components/common/Button'
-import GoogleSignInButton from '../../components/common/GoogleSignInButton'
 import InputField from '../../components/forms/InputField'
 import AuthLayout from '../../components/layout/AuthLayout'
-import { clearAuthError, googleLoginUser, loginUser } from '../../redux/authSlice'
+import { clearAuthError, loginUser } from '../../redux/authSlice'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -25,22 +24,6 @@ function LoginPage() {
     rememberMe: false,
   })
   const [fieldErrors, setFieldErrors] = useState({})
-  const [googleNotice, setGoogleNotice] = useState('')
-
-  const handleGoogleCredential = useCallback(
-    async (credential) => {
-      setGoogleNotice('')
-      const resultAction = await dispatch(googleLoginUser(credential))
-      if (googleLoginUser.fulfilled.match(resultAction)) {
-        const authenticatedUser = resultAction.payload.user
-        navigate(
-          authenticatedUser?.onboardingCompleted ? '/student/dashboard' : '/student/onboarding',
-          { replace: true },
-        )
-      }
-    },
-    [dispatch, navigate],
-  )
 
   useEffect(() => {
     if (token && user) {
@@ -121,13 +104,13 @@ function LoginPage() {
         Login to Your Account
       </h2>
 
-      {(error || googleNotice) && (
+      {error && (
         <div
           role="alert"
           className="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
-          <span>{error || googleNotice}</span>
+          <span>{error}</span>
         </div>
       )}
 
@@ -184,18 +167,6 @@ function LoginPage() {
           {loading ? 'Logging in...' : 'Login'}
         </Button>
       </form>
-
-      <div className="my-5 flex items-center gap-3">
-        <span className="h-px flex-1 bg-slate-200" />
-        <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">OR</span>
-        <span className="h-px flex-1 bg-slate-200" />
-      </div>
-
-      <GoogleSignInButton
-        onCredential={handleGoogleCredential}
-        onError={(msg) => setGoogleNotice(msg)}
-        disabled={loading}
-      />
 
       <p className="mt-6 text-center text-sm text-slate-600">
         Don&apos;t have an account?{' '}
